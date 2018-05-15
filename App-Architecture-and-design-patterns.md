@@ -13,4 +13,8 @@ Apple describes that MVC is made of these 3 sub-patterns:
 
 ### Notes
 - In MVC the base controller usually have the main stored model.
-- Controllers can observe models through Notifications, using NotificationCenter for example.
+- Controllers have to observe models and can do it through Notifications, using NotificationCenter for example.
+- The app construction is based around UIApplication, AppDelegate, main window and it's root view controller.
+- Controller layer is in charge of all construction.
+- Views layer are kept apart from model and don't know about application details.
+- Controller transforms model properties into child views.
