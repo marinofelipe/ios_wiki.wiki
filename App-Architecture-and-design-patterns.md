@@ -18,3 +18,6 @@ Apple describes that MVC is made of these 3 sub-patterns:
 - Controller layer is in charge of all construction.
 - Views layer are kept apart from model and don't know about application details.
 - Controller transforms model properties into child views.
+
+#### Model changes:
+- 
