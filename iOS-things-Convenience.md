@@ -1,6 +1,6 @@
 ## Convenience
 
-- View Controller `extension` encapsulating logins to add and remove `child view controllers`
+- View Controller `extension` encapsulating logic to add and remove `child view controllers`
 
 ``` Swift
 extension UIViewController {
