@@ -31,3 +31,5 @@ This is the complete event loop in MVC. The UI was updated observing the model c
 #### Changing The View-State
 In MVC models has only it's on states that could be considering in a saving operation, all other states as sorting and navigation are excluded from them. This other states, or view-states as we commonly call it, doesn't have a specific layer. Any view or view controller, if possible, can automatically update it's own view-state in response to user events, without propagating the changes. For example, a UIButton may change isSelected from false to true in response to a user touch event. This is the `View - changes it's own states` loop inside the MVC flow.  
 This event loop can be longer when the view cannot update it's own view state by itself, for example when a UIButton titleLabel should change after selection. In this case we are referring to `View -> sends action to Controller`, which `changes it's internal state` and then 'changes view in response to interna state change'. Besides having another step, now there's the chance for more customized updates in the view or state changes across other views in the hierarchy.
+
+#### Tests
