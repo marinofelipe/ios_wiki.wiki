@@ -33,6 +33,11 @@ In MVC models has only it's on states that could be considering in a saving oper
 This event loop can be longer when the view cannot update it's own view state by itself, for example when a UIButton titleLabel should change after selection. In this case we are referring to `View -> sends action to Controller`, which `changes it's internal state` and then 'changes view in response to interna state change'. Besides having another step, now there's the chance for more customized updates in the view or state changes across other views in the hierarchy.
 
 #### Tests
-
+3 types - ui, unit and integration tests.  
+- `UI` -As we know ui tests are error prone and even worst when running in a CI/CD environment. However it's good to use this technique to verify interface inputs, flows, and test the interface outputs.  
+- `Unit` - It's good to test isolated functions and their behavior.
+- `Integration` - Great to test within app context, creating parts of the app and testing the propagation between objects
+<br>
+In MVC besides Model, that is totally apart from the other app layers, _integration_ tests are the best option to implement code level testing.
 
 ## VIPER
