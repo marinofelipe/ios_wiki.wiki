@@ -33,3 +33,5 @@ This event loop can be longer when the view cannot update it's own view state by
 - `Integration` - Great to test within app context, creating parts of the app and testing the propagation between objects
 <br>
 In MVC besides Model, that is totally apart from the other app layers, _integration_ tests are the best option to implement code level testing.
+
+Integration tests should mock model and root navigation. Testing layout through the controller table view protocols and also segues/transitions to validate navigation and data between controllers are other great thing to test too. For more details please refer to [iOS\Tests section](https://github.com/marinofelipe/personal_todo_management/wiki/iOS-things%5CTests)
