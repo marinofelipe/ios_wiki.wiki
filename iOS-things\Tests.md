@@ -1,4 +1,4 @@
-Some tricks in integration tests
+#### Some tricks in integration tests
 
 1. Test table view layout looking at how many section/rows the table have.
 
@@ -15,3 +15,6 @@ XCTAssertEqual(rowsCount, 2)
 let firstCell = controller.tableView(controller.tableView, cellForRowAt: IndexPath(row: 0, section: 0))
 XCTAssertEqual(firstCell.textLabel?.text == "First cell text")
 ```
+
+#### Integration tests should explore segues/navigation
+
