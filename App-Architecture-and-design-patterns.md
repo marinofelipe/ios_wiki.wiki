@@ -1,43 +1,7 @@
 # Welcome to the App Architecture section
 
-In each design pattern I will add some thoughts and annotations.
+In each architectural pattern I will add some thoughts and annotations.
 
-## MVC
-
-Apple describes that MVC is made of these 3 sub-patterns:  
-<br>
-`Composite pattern` – The composite pattern describes a group of objects that is treated the same way as a single instance of the same type of object. In this case views and the view hierarchy.  
-`Strategy pattern` – The controller defines the views strategy. Views are responsible for their own visual aspects but delegate all decisions to the controller.  
-`Observer pattern` – All model changes should be observed for those who have interest.
-<br>
-
-### Notes
-- In MVC the base controller usually have the main stored model.
-- Controllers have to observe models and can do it through Notifications, using NotificationCenter for example.
-- The app construction is based around UIApplication, AppDelegate, main window and it's root view controller.
-- Controller layer is in charge of all construction.
-- Views layer are kept apart from model and don't know about application details.
-- Controller transforms model properties into child views.
-
-#### Model changes:
-- Deleting a row:  
-1. Table view sends action; 
-2. View Controller changes model; 
-3. View Controller observes model changes; 
-4. View Controller changes view.
-
-This is the complete event loop in MVC. The UI was updated observing the model change and not directly the view action, so the UI updates as expected even if the origin of the model changes would be other as a network event, or if the model rejects the change. This approach guarantee that the view layer is in sync with the model layer
-
-#### Changing The View-State
-In MVC models has only it's on states that could be considering in a saving operation, all other states as sorting and navigation are excluded from them. This other states, or view-states as we commonly call it, doesn't have a specific layer. Any view or view controller, if possible, can automatically update it's own view-state in response to user events, without propagating the changes. For example, a UIButton may change isSelected from false to true in response to a user touch event. This is the `View - changes it's own states` loop inside the MVC flow.  
-This event loop can be longer when the view cannot update it's own view state by itself, for example when a UIButton titleLabel should change after selection. In this case we are referring to `View -> sends action to Controller`, which `changes it's internal state` and then 'changes view in response to interna state change'. Besides having another step, now there's the chance for more customized updates in the view or state changes across other views in the hierarchy.
-
-#### Tests
-3 types - ui, unit and integration tests.  
-- `UI` -As we know ui tests are error prone and even worst when running in a CI/CD environment. However it's good to use this technique to verify interface inputs, flows, and test the interface outputs.  
-- `Unit` - It's good to test isolated functions and their behavior.
-- `Integration` - Great to test within app context, creating parts of the app and testing the propagation between objects
-<br>
-In MVC besides Model, that is totally apart from the other app layers, _integration_ tests are the best option to implement code level testing.
+## [MVC](https://github.com/marinofelipe/personal_todo_management/wiki/App-Architecture-and-design-patterns%5CMVC)
 
 ## VIPER
