@@ -35,3 +35,13 @@ This event loop can be longer when the view cannot update it's own view state by
 In MVC besides Model, that is totally apart from the other app layers, _integration_ tests are the best option to implement code level testing.
 
 Integration tests should mock model and root navigation. Testing layout through the controller table view protocols and also segues/transitions to validate navigation and data between controllers are other great thing to test too. For more details please refer to [iOS\Tests section](https://github.com/marinofelipe/personal_todo_management/wiki/iOS-things%5CTests)
+
+#### Consideration
+
+The advantages are that Cocoa is made using MVC pattern, it generally has the least code and it's the most simple of all designs, so it's easy to understand it's tricks.  
+<br>
+But here come it's problems:  
+1. Observer Pattern failure - 
+Cocoa does not provide ways to verify if the observer pattern is being correctly followed, so it's really easy to do not read and subscribe a model. Some examples are when the model is used in construction but not subscribed to following change notifications or when updating the view hierarchy without receiving the observation call from the model in cases where the model changes could be rejected or fail.
+2. Massive View Controllers -
+It's really easy to end up with large view controllers, as soon as in MVC View Controllers are responsible for the view layer (configuration and presentation) and controller layer (receiving view actions, observing the model and updating the views) 
