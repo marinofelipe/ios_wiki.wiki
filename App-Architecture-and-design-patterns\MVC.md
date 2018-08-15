@@ -46,3 +46,22 @@ Cocoa does not provide ways to verify if the observer pattern is being correctly
 2. Massive View Controllers -
 It's really easy to end up with large view controllers, as soon as in MVC View Controllers are responsible for the view layer (configuration and presentation), controller layer (receiving view actions, observing the model and updating the views) and end up with model layer responsibilities (fetching, transforming, or processing data). Therefore it's really easy to give them many another responsibilities what usually leads them to an unmanageable state.
 This makes really hard to track this classes code, even Xcode starts to fails when an swift file gets around 2000 lines. But **the worst part of it is that the entire file is a single class and any mutable state is shared across all parts of it. Factoring the maintenance of state into separate interfaces forces better considerations of data dependencies and limits the potential amount of code that must cooperatively obey rules to ensure consistency.**
+
+#### Good practices to reduce flakiness
+1. Code instead of storyboard  
+Better control of construction phase and dependencies. When using segues to pass data between controllers we can easily miss optional variables without any warning. Moving away from storyboard we can make the construction ensure that the necessary parameters are passed in. Remembering that is not ideal to avoid storyboard, but in cases like transitions it's a good idea to remove segues and perform them manually. This approach can be used with views to, adding convenience initializers.
+
+2. Reusable code through Extensions
+For view controllers it's usual to have a base class with shared functionality. Controllers gain this functionality by subclassing, what is good but has a downside, controllers can inherit from only one super view controller. This approach usually leads to what is called `god view controller`: a superclass that contains a lot of responsibilities shared in the project that it often becomes too complex, decreasing maintainability. 
+Another way to share data between controllers is to use extensions. A really good approach for extensions is to use Conditional Conformance and protocols, so for example if we have a protocol called `KeyboardPresenter` where we expect controllers to have functions to handle keyboard interactions, we can use an KeyboardPresenter protocol extension when who adopts it is a view controller. Now every controller that adopts KeyboardPresenter also have the observeKeyboard method. This is better than an conventional protocol extension because guarantees that only view controllers adopters will have this capability.
+
+``` swift
+protocol KeyboardPresenter {
+   func willShowKeyboard()
+   func willHideKeyboard()
+}
+
+extension KeyboardPresenter where Self: UIViewController {
+   func observerKeyboard() { ...
+}
+```
