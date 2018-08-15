@@ -65,3 +65,5 @@ extension KeyboardPresenter where Self: UIViewController {
    func observerKeyboard() { ...
 }
 ```
+
+3. Reusing code with Child View Controllers
