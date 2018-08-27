@@ -67,3 +67,16 @@ extension KeyboardPresenter where Self: UIViewController {
 ```
 
 3. Reusing code with Child View Controllers
+For example in a media view controller where there's a player we can separate the player logic into a child view controller. Its easier to maintain. Also in a controller with many states we can create a container view and split the logic for each state in a child view controller, what gives as reusable child controllers and prevents the main controller of having to deal with player states as nil videos following the example above.
+
+4. Extracting objects
+Most large view controllers have many roles and responsibilities that often can be extracted into separate objects.
+Apple distinguish controllers in `a- Coordinating` and `b- Mediating`. `a` is application specific controllers and generally not reusable, like all main controllers used in our apps navigation. `b` otherwise is a reusable object, as the iOS api SafariViewController or even a DataSourceController created to handle this conformance only.
+
+5. Simplifying View Configuration Code
+When a view controller is constructing and updating a lot of views it can be helpful to pull this view configuration code out. Especially in `set and forget` cases, where there isn't two way communication. In a complicated cellForRow for example we can move the cell views config code to the cell subclass.
+
+### Conclusion
+“MVC is sometimes discussed in disparaging terms by programmers advocating different architectural patterns. Claims against MVC include: view controllers aren’t testable, view controllers grow too large and cumbersome, and data dependencies are difficult to manage. However, after reading this chapter, we hope you’ve seen that while MVC has its own challenges, it is possible to write clear, concise view controllers that include full tests and cleanly manage their data dependencies.”
+
+Excerpt From: Chris Eidhof. “App Architecture.” iBooks.  
