@@ -1,9 +1,16 @@
-Apple describes that MVC is made of these 3 sub-patterns:  
-<br>
-`Composite pattern` – The composite pattern describes a group of objects that is treated the same way as a single instance of the same type of object. In this case views and the view hierarchy.  
-`Strategy pattern` – The controller defines the views strategy. Views are responsible for their own visual aspects but delegate all decisions to the controller.  
-`Observer pattern` – All model changes should be observed for those who have interest.
-<br>
+Aims to improve upon MVC moving all model-related tasks (updating, observing for changes, transforming for display) out of the controller layer into a new layer called view-models.
+
+View model sit between view and model, adding another layer to common MVC.
+
+The purpose of this layer is:
+1. To encourage structuring the relationship between model and the view as a pipeline of transformations. 
+2. To provide an interface that is independent of the application framework but represents the views presentation state.
+
+“Together, these points address two of the biggest criticisms of MVC. The first reduces the responsibilities of view controllers by moving model-related observation and transformation tasks out of the controller layer. The second provides a clean interface to a scene’s view state that can be tested independent of the application framework — as opposed to MVC’s integrated testing.”
+
+Excerpt From: Chris Eidhof. “App Architecture.” iBooks. 
+
+
 
 ### Notes
 - In MVC the base controller usually have the main stored model.
