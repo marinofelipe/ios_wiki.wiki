@@ -4,7 +4,7 @@ Welcome to my iOS wiki!
 
 #### [Design patterns and architecture](https://github.com/marinofelipe/personal_todo_management/wiki/App-Architecture-and-design-patterns)
 * ###### [MVC](https://github.com/marinofelipe/personal_todo_management/wiki/App-Architecture-and-design-patterns%5CMVC)
-* ###### [MVVM+C](https://github.com/marinofelipe/personal_todo_management/wiki/App-Architecture-and-design-patterns%5CMVVMC)
+* ###### [MVVM+C](https://github.com/marinofelipe/personal_todo_management/wiki/App-Architecture-and-design-patterns%5CMVVM-C)
 #### [iOS things](https://github.com/marinofelipe/personal_todo_management/wiki/iOS-things)
 * ###### [Tests](https://github.com/marinofelipe/personal_todo_management/wiki/iOS-things%5CTests)
 * ###### [Features](https://github.com/marinofelipe/personal_todo_management/wiki/iOS-Things%5CFeatures)
