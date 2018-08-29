@@ -10,7 +10,15 @@ The purpose of this layer is:
 
 Excerpt From: Chris Eidhof. “App Architecture.” iBooks. 
 
+To keep the view in sync with view model it needs some way of binding (any mechanism to keep properties on both objects equal all time). The view controller constructs this bindings between view model and view.
 
+##### +C - Coordinator
+MVVM can contain a coordinator component to relieve view controller from two additional responsibilities: `a.` managing the presentation of other view controllers, and `b.` mediating communication of model data between view controllers.
+The coordinator is in charge of managing the view controller hierarchy so that view model and view controllers only need to be concerned about their only scene.
+Besides that coordinators bring more control to app window's view controller stack, because we are able to create custom navigations from one view controller to another and then remove the last one from the stack manually. Improving the stack size and memory management. For example if you need an login view controller that presents the home modally but don't want to keep login view controller in the stack bottom, you can set window's root controller as home after presenting it, something that we are not able to do using segues.
+
+##### Comparison to MVC
+MVVM can be seen as an elaborate version of MVC. It adds coordinator with the navigation resposibilities and model related tasks are handled by view models. Each of them previously in view controllers in MVC.
 
 ### Notes
 - In MVC the base controller usually have the main stored model.
