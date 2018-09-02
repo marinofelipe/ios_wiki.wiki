@@ -21,25 +21,29 @@ Besides that coordinators bring more control to app window's view controller sta
 MVVM can be seen as an elaborate version of MVC. It adds coordinator with the navigation resposibilities and model related tasks are handled by view models. Each of them previously in view controllers in MVC.
 
 ### Notes
-- In MVC the base controller usually have the main stored model.
-- Controllers have to observe models and can do it through Notifications, using NotificationCenter for example.
-- The app construction is based around UIApplication, AppDelegate, main window and it's root view controller.
-- Controller layer is in charge of all construction.
-- Views layer are kept apart from model and don't know about application details.
-- Controller transforms model properties into child views.
+- Construction is similar to MVC: the controller layer has the full knowledge of the program and uses this to construct and connect all components. But there are 3 key differences:
+1. View-model must be constructed
+2. Bindings between view-model and views must be established
+3. The view-model (not controller) owns the model
 
-#### Model changes:
-- Deleting a row:  
-1. Table view sends action; 
-2. View Controller changes model; 
-3. View Controller observes model changes; 
-4. View Controller changes view.
+- To adress the first difference we can have a default view model for each controller and set it after construction in a later point, to be able to keep storyboards and segues. In a scenery with full control of navigation we could pass the view model as an initialization parameter, being able to set a fully customized view model.
 
-This is the complete event loop in MVC. The UI was updated observing the model change and not directly the view action, so the UI updates as expected even if the origin of the model changes would be other as a network event, or if the model rejects the change. This approach guarantee that the view layer is in sync with the model layer
+#### Connecting Views to Initial Data
+In MVVM-C pattern it is the coordinator's responsibility to set the model objects on view-models.
+The coordinator itself is constructed in the app delegate in the startup process ensuring that any initially constructed view controllers are provided with data during its construction.
+The Coordinator acts as view controller delegate to, handling actions as item selection and navigation and new item creation to update the view model.
 
-#### Changing The View-State
-In MVC models has only it's on states that could be considering in a saving operation, all other states as sorting and navigation are excluded from them. This other states, or view-states as we commonly call it, doesn't have a specific layer. Any view or view controller, if possible, can automatically update it's own view-state in response to user events, without propagating the changes. For example, a UIButton may change isSelected from false to true in response to a user touch event. This is the `View - changes it's own states` loop inside the MVC flow.  
-This event loop can be longer when the view cannot update it's own view state by itself, for example when a UIButton titleLabel should change after selection. In this case we are referring to `View -> sends action to Controller`, which `changes it's internal state` and then 'changes view in response to interna state change'. Besides having another step, now there's the chance for more customized updates in the view or state changes across other views in the hierarchy.
+“Thus we have the full pipeline of data:
+
+The coordinator sets the initial model objects on the view-model of each view controller.
+The view-model combines the set value with other model data and observations.
+The view-model transforms the data into the precise format required for the view.
+The view controller uses bind(to:) to connect these prepared values to each view.”
+
+Excerpt From: Chris Eidhof. “App Architecture.” iBooks. 
+
+#### Applying State Restoration Data
+
 
 #### Tests
 3 types - ui, unit and integration tests.  
