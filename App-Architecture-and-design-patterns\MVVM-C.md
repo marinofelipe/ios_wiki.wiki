@@ -42,7 +42,14 @@ The view controller uses bind(to:) to connect these prepared values to each view
 
 Excerpt From: Chris Eidhof. “App Architecture.” iBooks. 
 
-#### Applying State Restoration Data
+#### Changing the Model
+The event loop compared with MVC has an additional view-model layer between view controller and model. So view model is manly responsible for listening to the view controller and changing the model when any actions occur, in other hands it observes the model and send presentation changes to the view controller.
+
+1. Table view sends action
+In RxSwift implementation the common tableView(_:commit:forRowAtL) method is incapsulated as an modelDeleted observable event.
+
+2. View Controller changes View Model
+
 
 
 #### Tests
