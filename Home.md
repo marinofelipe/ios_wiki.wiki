@@ -14,3 +14,4 @@ Welcome to my iOS wiki!
 * ###### [Concepts](https://github.com/marinofelipe/personal_todo_management/wiki/iOS-things-Concepts)
 * ###### [Convenience](https://github.com/marinofelipe/personal_todo_management/wiki/iOS-things-Convenience)
 * ###### [Swift](https://github.com/marinofelipe/personal_todo_management/wiki/iOS-things%5CSwift)
+* ###### [Dynamic Type](https://github.com/marinofelipe/ios_wiki/wiki/iOS-things%5CDynamic-Type)
